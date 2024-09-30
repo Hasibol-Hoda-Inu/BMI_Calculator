@@ -19,7 +19,7 @@ class UserInputScreen extends StatelessWidget {
       ),
       body: SingleChildScrollView(child:
       Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16),
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
         child: UserInputWidget(),
       ),),
     );
