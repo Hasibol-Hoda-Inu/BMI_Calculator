@@ -1,17 +1,16 @@
-import 'package:bmi_calculator/presentation/home_screen.dart';
-import 'package:bmi_calculator/presentation/user_input_screen.dart';
+import 'package:bmi_calculator/presentation/screens/splash.dart';
 import 'package:flutter/material.dart';
 
 import '../presentation/utility/app_color.dart';
 
-class BMIcalculator extends StatelessWidget {
-  const BMIcalculator({super.key});
+class BmiCalculator extends StatelessWidget {
+  const BmiCalculator({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: const HomeScreen(),
+      home: const SplashScreen(),
       theme: ThemeData(
         primarySwatch: customColor,
         inputDecorationTheme: const InputDecorationTheme(

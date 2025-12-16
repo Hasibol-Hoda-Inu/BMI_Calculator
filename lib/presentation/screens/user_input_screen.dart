@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'widgets/user_input_widget.dart';
+import '../widgets/user_input_widget.dart';
 
 class UserInputScreen extends StatelessWidget {
   const UserInputScreen({super.key});
@@ -17,11 +17,12 @@ class UserInputScreen extends StatelessWidget {
           )
         ],
       ),
-      body: SingleChildScrollView(child:
-      Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-        child: UserInputWidget(),
-      ),),
+      body: const SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+          child: UserInputWidget(),
+      ),
+      ),
     );
   }
 }

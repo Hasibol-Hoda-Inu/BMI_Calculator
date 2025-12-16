@@ -1,4 +1,4 @@
-import 'package:bmi_calculator/presentation/user_input_screen.dart';
+import 'package:bmi_calculator/presentation/screens/user_input_screen.dart';
 import 'package:bmi_calculator/presentation/utility/app_color.dart';
 import 'package:flutter/material.dart';
 
@@ -25,7 +25,7 @@ class HomeScreen extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 color: customColor,
-                borderRadius: BorderRadius.only(
+                borderRadius: const BorderRadius.only(
                   topRight: Radius.circular(40),
                   topLeft: Radius.circular(40)
                 )
@@ -45,10 +45,12 @@ class HomeScreen extends StatelessWidget {
                     fontSize: 32,
                   ),),
                   const SizedBox(height: 80,),
-                  const Text('Easily calculate your Body Mass Index (BMI) by entering your height and weight', style: TextStyle(
+                  const Text('Easily calculate your Body Mass Index (BMI) by entering your height and weight',
+                    style: TextStyle(
                     color: Colors.white,
                     fontSize: 16,
-                  ),),
+                  ),
+                  ),
                   const SizedBox(height: 40,),
                   const Divider(thickness: 2,),
                   const SizedBox(height: 40,),
@@ -65,13 +67,15 @@ class HomeScreen extends StatelessWidget {
                             ),
                           padding: const EdgeInsets.symmetric(vertical: 20)
                         ),
-
-                        child: const Text('Get Started', style: TextStyle(
+                        child: const Text('Calculate BMI', style: TextStyle(
                           color: Colors.white,
                           fontSize: 18
-                        ),)),
+                        ),
+                        ),
+                    ),
                   )
-                ],),
+                ],
+                ),
               ),
             ),
           )

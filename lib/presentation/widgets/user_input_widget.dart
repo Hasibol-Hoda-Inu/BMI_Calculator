@@ -1,12 +1,12 @@
 import 'dart:math';
 
-import 'package:bmi_calculator/presentation/result_output_screen.dart';
+import 'package:bmi_calculator/presentation/screens/result_output_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../utility/app_color.dart';
 
 class UserInputWidget extends StatefulWidget {
-   UserInputWidget({
+   const UserInputWidget({
     super.key,
   });
 
@@ -16,17 +16,11 @@ class UserInputWidget extends StatefulWidget {
 
 class _UserInputWidgetState extends State<UserInputWidget> {
   TextEditingController yourNameTEcontroller = TextEditingController();
-
   TextEditingController yourAddressTEcontroller = TextEditingController();
-
   TextEditingController yourAgeTEcontroller = TextEditingController();
-
   TextEditingController yourHeightInFeetTEcontroller = TextEditingController();
-
   TextEditingController yourHeightInInchTEcontroller = TextEditingController();
-
   TextEditingController yourWeightTEcontroller = TextEditingController();
-
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   String? selectGender;
@@ -49,7 +43,7 @@ class _UserInputWidgetState extends State<UserInputWidget> {
                 validator: (String? value){
                   if(value == null || value.isEmpty){
                 return "Input a valid value";
-              }
+              }return null;
             },
             decoration: const InputDecoration(),),
               const SizedBox(height: 24,),
@@ -62,7 +56,7 @@ class _UserInputWidgetState extends State<UserInputWidget> {
                 validator: (String? value){
                   if(value == null || value.isEmpty){
                     return "Enter a valid Value";
-              }
+              }return null;
             },
             decoration: const InputDecoration(),
           ),
@@ -77,13 +71,14 @@ class _UserInputWidgetState extends State<UserInputWidget> {
                 validator: (String? value){
                   if(value == null || value.isEmpty){
                     return "Enter a valid value";
-              }
+              }return null;
             },
             decoration: const InputDecoration(),),
               const SizedBox(height: 24,),
               const Text('Select Gender', style: TextStyle(
-            fontSize: 18,
-          ),),
+                fontSize: 18,
+              ),
+              ),
               const SizedBox(height: 12,),
               Row(
                 children: [
@@ -157,9 +152,8 @@ class _UserInputWidgetState extends State<UserInputWidget> {
                     validator: (String? value){
                       if(value == null || value.isEmpty){
                         return "Enter a valid value";
-                      }
+                      }return null;
                     },
-
                     decoration: const InputDecoration(
                         hintText: "Feet",
                       hintStyle: TextStyle(
@@ -175,7 +169,7 @@ class _UserInputWidgetState extends State<UserInputWidget> {
                     validator: (String? value){
                       if(value == null || value.isEmpty){
                         return "Enter a valid value";
-                      }
+                      }return null;
                     },
                     decoration: const InputDecoration(
                         hintText: "Inch",
@@ -185,7 +179,8 @@ class _UserInputWidgetState extends State<UserInputWidget> {
 
                     ),),
                 ),
-              ],),
+              ],
+              ),
               const SizedBox(height: 24,),
               const Text('Your Weight (kg)', style: TextStyle(
             fontSize: 18,
@@ -197,7 +192,7 @@ class _UserInputWidgetState extends State<UserInputWidget> {
                 validator: (String? value){
                   if(value == null || value.isEmpty){
                     return "Enter a valid value";
-                  }
+                  }return null;
                   },
                 decoration: const InputDecoration(),),
         ],)),
@@ -263,6 +258,7 @@ class _UserInputWidgetState extends State<UserInputWidget> {
     yourWeightTEcontroller.clear();
   }
 
+  @override
   void dispose(){
     yourNameTEcontroller.dispose();
     yourAddressTEcontroller.dispose();
@@ -270,5 +266,6 @@ class _UserInputWidgetState extends State<UserInputWidget> {
     yourHeightInFeetTEcontroller.dispose();
     yourHeightInInchTEcontroller.dispose();
     yourWeightTEcontroller.dispose();
+    super.dispose();
   }
 }
